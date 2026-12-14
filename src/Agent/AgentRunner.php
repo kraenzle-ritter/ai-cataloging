@@ -54,7 +54,7 @@ final class AgentRunner
         $mapped = $this->mapper->toRecordEntry($rawText);
 
         // AgentResponse exposes meta (provider + model) and usage
-        // (promptTokens, completionTokens) on the SDK's response data
+        // (inputTokens, outputTokens) on the SDK's response data
         // classes. The invocationId is the request UUID — the
         // closest thing to a provider-side response id we can pin in
         // our usage log.
@@ -64,8 +64,8 @@ final class AgentRunner
             validationErrors: $mapped['errors'],
             provider: $this->stringOr($response->meta->provider, $request->profile->primaryProvider()),
             model: $this->stringOr($response->meta->model, $request->profile->model),
-            tokensIn: $response->usage->promptTokens,
-            tokensOut: $response->usage->completionTokens,
+            tokensIn: $response->usage->inputTokens,
+            tokensOut: $response->usage->outputTokens,
             responseId: $response->invocationId !== '' ? $response->invocationId : null,
         );
     }
